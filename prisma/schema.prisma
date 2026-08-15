@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum SpaceRole {
+  READER
+  EDITOR
+  OWNER
+}
+
+enum DocumentStatus {
+  PENDING
+  PROCESSING
+  READY
+  ERROR
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(USER)
+  active       Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  ownedSpaces  KnowledgeSpace[] @relation("SpaceOwner")
+  memberships  SpaceMember[]
+  documents    Document[]
+  conversations Conversation[]
+  feedback     Feedback[]
+  usageLogs    UsageLog[]
+}
+
+model KnowledgeSpace {
+  id            String         @id @default(cuid())
+  name          String
+  description   String?        @db.Text
+  ownerId       String
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  owner         User           @relation("SpaceOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members       SpaceMember[]
+  documents     Document[]
+  conversations Conversation[]
+
+  @@index([ownerId])
+}
+
+model SpaceMember {
+  id        String         @id @default(cuid())
+  spaceId   String
+  userId    String
+  role      SpaceRole      @default(READER)
+  createdAt DateTime       @default(now())
+  space     KnowledgeSpace @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([spaceId, userId])
+  @@index([userId])
+}
+
+model Document {
+  id           String         @id @default(cuid())
+  spaceId      String
+  uploadedById String
+  name         String
+  storedName   String
+  mimeType     String
+  size         Int
+  contentHash  String
+  status       DocumentStatus @default(PENDING)
+  errorMessage String?        @db.Text
+  createdAt    DateTime       @default(now())
+  processedAt  DateTime?
+  space        KnowledgeSpace @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  uploadedBy   User           @relation(fields: [uploadedById], references: [id])
+  chunks       DocumentChunk[]
+
+  @@index([spaceId, status])
+  @@index([contentHash])
+}
+
+model DocumentChunk {
+  id         String   @id @default(cuid())
+  documentId String
+  chunkIndex Int
+  page       Int?
+  content    String   @db.LongText
+  normalized String   @db.LongText
+  tokenCount Int
+  createdAt  DateTime @default(now())
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, chunkIndex])
+  @@index([documentId])
+}
+
+model Conversation {
+  id        String         @id @default(cuid())
+  spaceId   String
+  userId    String
+  title     String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  space     KnowledgeSpace @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  Message[]
+
+  @@index([spaceId, userId, updatedAt])
+}
+
+model Message {
+  id             String      @id @default(cuid())
+  conversationId String
+  role           MessageRole
+  content        String      @db.LongText
+  citations      Json?
+  mode           String?
+  createdAt      DateTime    @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  feedback       Feedback[]
+
+  @@index([conversationId, createdAt])
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  messageId String
+  userId    String
+  helpful   Boolean
+  comment   String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId])
+  @@index([userId])
+}
+
+model UsageLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  metadata  Json?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, action, createdAt])
+}

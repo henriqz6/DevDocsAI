@@ -1,0 +1,19 @@
+[
+  {"question":"Quantos dias por semana posso trabalhar remotamente?","expected":["três dias","3 dias"],"document":"politica-trabalho-remoto.md"},
+  {"question":"Qual é o horário obrigatório de colaboração?","expected":["10h","16h"],"document":"politica-trabalho-remoto.md"},
+  {"question":"Qual o valor do auxílio de internet?","expected":["R$ 120","120"],"document":"politica-trabalho-remoto.md"},
+  {"question":"Em quanto tempo devo comunicar um incidente de segurança?","expected":["uma hora","1 hora"],"document":"politica-trabalho-remoto.md"},
+  {"question":"Qual o limite anual para mobiliário?","expected":["R$ 800","800"],"document":"politica-trabalho-remoto.md"},
+  {"question":"Qual o prazo de reconhecimento de um P1?","expected":["10 minutos"],"document":"manual-incidentes.md"},
+  {"question":"Com que frequência o status de P1 deve ser atualizado?","expected":["30 minutos"],"document":"manual-incidentes.md"},
+  {"question":"Qual é o canal oficial para incidentes?","expected":["#incidentes","Slack"],"document":"manual-incidentes.md"},
+  {"question":"Quando o post-mortem deve ser publicado?","expected":["cinco dias úteis","5 dias úteis"],"document":"manual-incidentes.md"},
+  {"question":"Quando a diretoria deve ser informada em um P1?","expected":["20 minutos"],"document":"manual-incidentes.md"},
+  {"question":"Qual o prazo para enviar uma despesa?","expected":["15 dias corridos"],"document":"politica-reembolsos.md"},
+  {"question":"Qual é o limite diário de refeições em viagem?","expected":["R$ 110","110"],"document":"politica-reembolsos.md"},
+  {"question":"Qual o teto de hospedagem no Brasil?","expected":["R$ 650","650"],"document":"politica-reembolsos.md"},
+  {"question":"Quem aprova um reembolso acima de R$ 3.000?","expected":["gestor","Financeiro","diretoria"],"document":"politica-reembolsos.md"},
+  {"question":"Quando uma solicitação aprovada até terça é paga?","expected":["sexta-feira"],"document":"politica-reembolsos.md"},
+  {"question":"Bebida alcoólica é reembolsável?","expected":["não","não são reembolsáveis"],"document":"politica-reembolsos.md"},
+  {"question":"Qual é o plano odontológico oferecido?","expected":[],"document":null,"insufficient":true}
+]

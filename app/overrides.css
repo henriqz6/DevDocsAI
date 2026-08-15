@@ -1,0 +1,6 @@
+.space-row { display: flex; gap: 6px; align-items: center; margin: 17px 0 12px; }
+.space-row .space-select { margin: 0; }
+.new-space { width: 36px; height: 36px; border: 1px solid #29344c; background: #11182b; color: #b9c4d8; border-radius: 8px; }
+.row-controls { display: flex; gap: 3px; }
+.citation-link { border: 0; background: transparent; color: var(--violet-2); font-weight: 900; padding: 0 2px; }
+.source-card:target { border-color: var(--violet); box-shadow: 0 0 0 2px #7c5cff33; }
